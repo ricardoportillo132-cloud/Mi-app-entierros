@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programación de Entierros</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333333; /* Color de letras negro oscuro para mejor legibilidad */
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            color: #333333; /* Color de letras en celdas */
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .edit-mode td {
+            background-color: #fff3cd;
+        }
+        td:nth-child(2), /* Columna Hora */
+        td:nth-child(6) { /* Columna Motorista */
+            color: red; /* Color rojo permanente para texto normal */
+        }
+        .edit-mode td:nth-child(2) input, /* Columna Hora en modo edición */
+        .edit-mode td:nth-child(6) input { /* Columna Motorista en modo edición */
+            color: red; /* Color rojo en inputs durante edición */
+        }
+        .edit-btn, .save-btn, .cancel-btn, .add-btn, .delete-btn {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .edit-btn {
+            background-color: #808080; /* Gris para Editar */
+            color: white;
+            border: none;
+        }
+        .save-btn {
+            background-color: #808080; /* Gris para Guardar */
+            color: white;
+            border: none;
+        }
+        .cancel-btn {
+            background-color: #808080; /* Gris para Cancelar */
+            color: white;
+            border: none;
+        }
+        .add-btn {
+            background-color: #008CBA; /* Azul para Agregar Fila, sin cambio */
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        .delete-btn {
+            background-color: #808080; /* Gris para Eliminar */
+            color: white;
+            border: none;
+        }
+        .hidden {
+            display: none;
+        }
+        .signature {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Programación de Entierros</h2>
+    <p>Por favor verifique si aparece en la lista de entierros</p>
+    <button class="add-btn" onclick="addRow()">Agregar Fila</button>
+    <table id="burialTable">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Ubicación</th>
+                <th>Vehículo</th>
+                <th>Entregó el Equipo</th>
+                <th>Motorista del Entierro</th>
+                <th>Estado</th>
+                <th>Teléfono del Cliente</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>05/10/2025</td>
+                <td>07:15</td>
+                <td>SALA 1 SUC CHACON CENTRO</td>
+                <td>URNA 2015 CON BARANDA</td>
+                <td>RICARDO PORTILLO</td>
+                <td></td>
+                <td>En Proceso</td>
+                <td></td>
+                <td>
+                    <button class="edit-btn" onclick="editRow(this)">Editar</button>
+                    <button class="delete-btn" onclick="deleteRow(this)">Eliminar</button>
+                </td>
+            </tr>
+            <tr>
+                <td>05/10/2025</td>
+                <td>08:30</td>
+                <td>SALA 2</td>
+                <td>URNA</td>
+                <td>DAVID MACAL</td>
+                <td></td>
+                <td>En Proceso</td>
+                <td></td>
+                <td>
+                    <button class="edit-btn" onclick="editRow(this)">Editar</button>
+                    <button class="delete-btn" onclick="deleteRow(this)">Eliminar</button>
+                </td>
+            </tr>
+            <tr>
+                <td>05/10/2025</td>
+                <td>09:00</td>
+                <td>SALA 2</td>
+                <td>URNA</td>
+                <td>JORGE PEREZ</td>
+                <td></td>
+                <td>En Proceso</td>
+                <td></td>
+                <td>
+                    <button class="edit-btn" onclick="editRow(this)">Editar</button>
+                    <button class="delete-btn" onclick="deleteRow(this)">Eliminar</button>
+                </td>
+            </tr>
+            <tr>
+                <td>05/10/2025</td>
+                <td>09:30</td>
+                <td>EL GUINEO/EL CONGO</td>
+                <td>URNA NUEVA/24</td>
+                <td>JORGE PEREZ</td>
+                <td>WILLIAM PINEDA</td>
+                <td>En Proceso</td>
+                <td></td>
+                <td>
+                    <button class="edit-btn" onclick="editRow(this)">Editar</button>
+                    <button class="delete-btn" onclick="deleteRow(this)">Eliminar</button>
+                </td>
+            </tr>
+            <tr>
+                <td>05/10/2025</td>
+                <td>Pendiente la Hora</td>
+                <td>SALA 1 PENDIENTE LA HORA</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>En Proceso</td>
+                <td></td>
+                <td>
+                    <button class="edit-btn" onclick="editRow(this)">Editar</button>
+                    <button class="delete-btn" onclick="deleteRow(this)">Eliminar</button>
+                </td>
+            </tr>
+            <tr>
+                <td>05/10/2025</td>
+                <td></td>
+                <td>SALA 1 SUC CANDULARIA</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>En Proceso</td>
+                <td></td>
+                <td>
+                    <button class="edit-btn" onclick="editRow(this)">Editar</button>
+                    <button class="delete-btn" onclick="deleteRow(this)">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Nota: La programación está sujeta a cualquier cambio si lo amerita. Por favor verifique si aparece en la lista de entierros.</p>
+    <div class="signature">Desarrollado por RAP</div>
+
+    <script>
+        // Comentario con firma en el código
+        // Proyecto creado por RAP
+
+        function editRow(button) {
+            const row = button.parentElement.parentElement;
+            row.classList.add('edit-mode');
+
+            const cells = row.getElementsByTagName('td');
+            for (let i = 0; i < cells.length - 1; i++) {
+                const cellText = cells[i].innerText;
+                cells[i].innerHTML = `<input type="text" value="${cellText}" />`;
+            }
+
+            button.classList.add('hidden');
+            const actionsCell = cells[cells.length - 1];
+            actionsCell.innerHTML = `
+                <button class="save-btn" onclick="saveRow(this)">Guardar</button>
+                <button class="cancel-btn" onclick="cancelEdit(this)">Cancelar</button>
+                <button class="delete-btn" onclick="deleteRow(this)">Eliminar</button>
+            `;
+        }
+
+        function saveRow(button) {
+            const row = button.parentElement.parentElement;
+            const cells = row.getElementsByTagName('td');
+            const fecha = cells[0].getElementsByTagName('input')[0].value;
+            const hora = cells[1].getElementsByTagName('input')[0].value;
+
+            if (!fecha || !hora) {
+                alert("Por favor, completa la Fecha y la Hora antes de guardar.");
+                return;
+            }
+
+            for (let i = 0; i < cells.length - 1; i++) {
+                const input = cells[i].getElementsByTagName('input')[0];
+                cells[i].innerText = input.value;
+            }
+            row.classList.remove('edit-mode');
+            cells[cells.length - 1].innerHTML = `
+                <button class="edit-btn" onclick="editRow(this)">Editar</button>
+                <button class="delete-btn" onclick="deleteRow(this)">Eliminar</button>
+            `;
+        }
+
+        function cancelEdit(button) {
+            const row = button.parentElement.parentElement;
+            row.classList.remove('edit-mode');
+            const cells = row.getElementsByTagName('td');
+            cells[cells.length - 1].innerHTML = `
+                <button class="edit-btn" onclick="editRow(this)">Editar</button>
+                <button class="delete-btn" onclick="deleteRow(this)">Eliminar</button>
+            `;
+        }
+
+        function deleteRow(button) {
+            const row = button.parentElement.parentElement;
+            row.remove();
+        }
+
+        function addRow() {
+            const table = document.getElementById('burialTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+
+            const cellCount = 9;
+            for (let i = 0; i < cellCount; i++) {
+                const cell = newRow.insertCell(i);
+                if (i === cellCount - 1) {
+                    cell.innerHTML = `
+                        <button class="edit-btn" onclick="editRow(this)">Editar</button>
+                        <button class="delete-btn" onclick="deleteRow(this)">Eliminar</button>
+                    `;
+                } else {
+                    cell.innerHTML = '<input type="text" value="" />';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
